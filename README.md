@@ -1,18 +1,24 @@
-# MotionLab Tracker Guide
+# MotionLab Tracker
 
-這是 MotionLab 2D / 3D tracker 的靜態介紹網站草稿。
+MotionLab 是為高中物理實驗、探究與實作設計的 2D / 3D 影片追蹤工具。
+本 repository 同時放置官方說明網站與 MotionLab 3D Workbench 原始碼。
 
-## 本地預覽
+- [技術與操作指南](https://motionlab-tracker-guide.netlify.app/)
+- [MotionLab 3D Workbench 原始碼](software/motionlab-3d-workbench/)
+- [Windows 可攜版下載](https://github.com/changyi123456/MotionLab/releases)
 
-直接用瀏覽器開啟 `index.html` 即可。
+## 本地預覽網站
 
-## 之後可補資料
+直接用瀏覽器開啟 `index.html`。
 
-- GitHub Release 或資源包下載連結
-- 作者資訊頁內容
-- 示範影片、專案檔、課堂講義
-- 版本更新紀錄
+## Repository 內容
 
-## 技術參考名稱
+- 網站：`index.html`, `author.html`, `styles.css`, `script.js`
+- 3D 軟體：`software/motionlab-3d-workbench/`
+- 可重現建置的 `package.json` 與 `package-lock.json`
+- 雙視角融合與 Python 匯出技術文件
 
-使用者口頭提到的 `IDLV8` 已確認應寫為 `DLTdv8`。
+## License
+
+MotionLab 原始碼以 [MIT License](LICENSE) 授權。FFmpeg 為第三方專案，
+其授權與來源說明見軟體目錄內的 `FFMPEG-NOTICE.md`。

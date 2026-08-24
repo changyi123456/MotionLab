@@ -3,25 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f7c8c" />
     <title>MotionLab Tracker 技術與操作指南</title>
-    <meta
-      name="description"
-      content="MotionLab Tracker 技術與操作指南，介紹 MotionLab 2D / 3D 影片追蹤工具的運算原理、操作流程、下載資源與作者資訊。"
-    />
+    <meta name="description" content="MotionLab 2D / 3D Workbench 的運算原理、操作流程與下載。免安裝單一 .exe，支援 ZNCC 自動追蹤、Huber 穩健 3D 融合與 CSV 匯出，適合高中物理實驗與探究課程。" />
     <meta name="robots" content="index, follow" />
     <meta property="og:title" content="MotionLab Tracker 技術與操作指南" />
-    <meta
-      property="og:description"
-      content="MotionLab 2D / 3D Tracker 的運算原理、操作流程、下載資源與作者資訊。"
-    />
+    <meta property="og:description" content="MotionLab 2D / 3D Tracker：ZNCC 自動追蹤、雙視角 XYZ 融合、CSV 匯出。免安裝可攜版，適合物理課堂與科展研究。" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./assets/app-3d.png" />
+    <meta property="og:url" content="https://motionlab-tracker-guide.netlify.app/" />
+    <meta property="og:image" content="https://motionlab-tracker-guide.netlify.app/assets/app-3d.webp" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="820" />
+    <link rel="canonical" href="https://motionlab-tracker-guide.netlify.app/" />
+    <link rel="icon" type="image/png" href="./assets/aiphysics-teacher-logo.png" />
     <link rel="stylesheet" href="./styles.css" />
+    <!-- Anti-flash: apply saved theme BEFORE first paint. Default = light. -->
+    <script>
+      (function(){
+        if (localStorage.getItem('ml-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "MotionLab Workbench",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Windows 10+",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+      "url": "https://motionlab-tracker-guide.netlify.app/",
+      "author": { "@type": "Person", "name": "Chang-Yi Jiang" }
+    }
+    </script>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="./index.html" aria-label="MotionLab Tracker Guide">
-        <img src="./assets/aiphysics-teacher-logo.png" alt="MotionLab logo" />
+        <img src="./assets/aiphysics-teacher-logo.png" alt="MotionLab logo" width="42" height="42" />
         <span>MotionLab Tracker Guide</span>
       </a>
       <nav class="site-nav" aria-label="主要導覽">
@@ -31,34 +51,40 @@
         <a href="#downloads">資源下載</a>
         <a href="./author.html">作者資訊</a>
         <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深淺色主題">
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
       </nav>
     </header>
 
     <main>
-      <section class="intro-section" id="overview">
+      <!-- ========== HERO ========== -->
+      <section class="intro-section" id="overview" data-reveal>
         <div class="intro-copy">
-          <p class="section-label">2D 與 3D 影片追蹤教學網站</p>
-          <h1>MotionLab Tracker 技術與操作指南</h1>
+          <p class="section-label">2D 與 3D 影片追蹤教學工具</p>
+          <h1>MotionLab Tracker<br>技術與操作指南</h1>
           <p>
-            這個網站整理 MotionLab 2D Workbench 與 MotionLab 3D Workbench 的核心概念、
-            追蹤流程、校正方法與輸出資料意義。之後可接上 GitHub 發布頁、資源包下載連結、
-            課程講義與示範影片。
+            MotionLab 2D / 3D Workbench 是為高中物理實驗與探究課程設計的影片追蹤工具。
+            可攜版免安裝、開箱即用，提供 ZNCC 自動追蹤、雙視角 3D 融合、Savitzky-Golay
+            速度加速度平滑與一鍵匯出 CSV / Python 腳本。
           </p>
           <div class="intro-actions">
-            <a class="button primary" href="#workflow">查看操作流程</a>
-            <a class="button" href="#references">查看技術參考</a>
+            <a class="button primary" href="#downloads" data-en="Download Now">立即下載</a>
+            <a class="button" href="#workflow" data-en="See Workflow">查看操作流程</a>
+            <a class="button" href="https://github.com/changyi123456/MotionLab/tree/main/software/motionlab-3d-workbench" target="_blank" rel="noreferrer" data-en="View Source Code">檢視原始碼</a>
           </div>
         </div>
         <div class="app-showcase" aria-label="MotionLab 2D 與 3D 應用程式截圖">
           <figure class="app-shot app-shot-primary">
-            <img src="./assets/app-2d.png" alt="MotionLab 2D Workbench application screenshot" />
+            <img src="./assets/app-2d.webp" alt="MotionLab 2D Workbench 應用程式截圖" width="1360" height="820" loading="lazy" />
             <figcaption>
               <strong>MotionLab 2D Workbench</strong>
-              <span>單視角影片追蹤、比例尺校正、資料表與圖表分析。</span>
+              <span>單視角追蹤、比例尺校正、資料表與圖表分析。</span>
             </figcaption>
           </figure>
           <figure class="app-shot">
-            <img src="./assets/app-3d.png" alt="MotionLab 3D Workbench application screenshot" />
+            <img src="./assets/app-3d.webp" alt="MotionLab 3D Workbench 應用程式截圖" width="1360" height="820" loading="lazy" />
             <figcaption>
               <strong>MotionLab 3D Workbench</strong>
               <span>雙視角 XZ / YZ 追蹤與三維軌跡融合。</span>
@@ -67,7 +93,54 @@
         </div>
       </section>
 
-      <section class="content-section" id="principles">
+      <!-- ========== FEATURE STRIP ========== -->
+      <section class="feature-strip" data-reveal>
+        <article class="fcard">
+          <div class="fcard-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="32" height="32" rx="6" fill="currentColor" opacity=".12"/>
+              <circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+              <path d="M20 9V6M20 34v-3M9 20H6M34 20h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3 data-en="ZNCC Auto Track">智慧自動追蹤</h3>
+            <p data-en="ZNCC template matching — robust to lighting changes and fast with a single cached frame read.">ZNCC 模板比對，抗光線/曝光變化；整窗快取一次讀取，連續追蹤大幅加速。</p>
+          </div>
+        </article>
+        <article class="fcard">
+          <div class="fcard-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="32" height="32" rx="6" fill="currentColor" opacity=".12"/>
+              <path d="M10 28 L20 12 L30 28" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M10 28 L20 20 L30 28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".5"/>
+              <circle cx="20" cy="12" r="2.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <h3 data-en="Robust 3D Fusion">穩健 3D 融合</h3>
+            <p data-en="Sub-frame sync search, Huber IRLS outlier rejection, Savitzky-Golay derivatives, cubic Hermite resampling.">亞幀同步搜尋、Huber 穩健校正、SG 速度/加速度平滑、三次 Hermite 重採樣。</p>
+          </div>
+        </article>
+        <article class="fcard">
+          <div class="fcard-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="32" height="32" rx="6" fill="currentColor" opacity=".12"/>
+              <path d="M14 22 L20 28 L26 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 28 L20 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M12 32 L28 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3 data-en="One-click Export">一鍵匯出</h3>
+            <p data-en="Export XYZ data as CSV, 3D plot, four-view image, and a ready-to-run Python analysis script.">匯出 CSV、3D 圖、四視圖影像與可直接執行的 Python 分析腳本。</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========== CORE MATH ========== -->
+      <section class="content-section" id="principles" data-reveal>
         <div class="section-head">
           <p class="section-label">Core Math</p>
           <h2>技術運算原理</h2>
@@ -132,13 +205,13 @@
                     </mfrac>
                   </mrow>
                 </math>
-                <figcaption>速度與加速度由相鄰幀的中心差分近似取得。</figcaption>
+                <figcaption>速度與加速度由相鄰幀的中心差分近似取得；3D 版本改用 Savitzky-Golay 窗口平滑。</figcaption>
               </figure>
             </div>
             <p>
-              軌跡資料可進一步產生位置、速度、加速度、路徑長、角度與圖表資料。
-              自動追蹤則以使用者給定的初始目標區域為模板，在後續幀搜尋最相近位置；
-              centroid snap 可協助把點吸附到亮點或暗點中心，降低人工點選誤差。
+              軌跡資料可進一步產生位置、速度、加速度、路徑長、角度與圖表。
+              ZNCC 自動追蹤以初始模板在後續幀搜尋最相近位置；智慧吸附 v2 透過對比度拉伸與
+              色塊優先評分，將點對齊到亮點或暗點中心，減少人工點選誤差。
             </p>
           </div>
           <div class="note-panel">
@@ -153,107 +226,81 @@
 
         <div class="split-block reverse">
           <div>
-            <h3>3D Tracker：雙視角 XZ / YZ 融合</h3>
+            <h3>3D Tracker：雙視角 XZ / YZ 精確融合</h3>
             <p>
-              目前 MotionLab 3D Workbench 採用兩個近似正交視角：相機 A 量到 XZ 平面，
-              相機 B 量到 YZ 平面。兩邊各自完成原點與比例尺校正後，程式依同步幀與 FPS 將
-              兩條時間序列對齊，取共同時間範圍，融合出 X、Y、Z 軌跡。
+              MotionLab 3D Workbench 採用兩個近似正交視角：相機 A 量到 XZ 平面，
+              相機 B 量到 YZ 平面。當 B 相機位於世界座標 +X 方位並往 −X 方向拍攝時，
+              畫面水平軸換算成世界 Y 軸，左側為 +Y、右側為 −Y。兩邊完成原點、比例尺與
+              同步幀設定後，程式取共同時間範圍，逐幀融合出 X、Y、Z 軌跡。
             </p>
             <div class="equation-stack" aria-label="3D dual view fusion equations">
               <figure class="equation-card">
                 <math display="block">
                   <mrow>
-                    <mi>A</mi><mo>:</mo>
-                    <mo stretchy="false">(</mo>
                     <msub><mi>x</mi><mi>A</mi></msub>
-                    <mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
+                    <mo>=</mo>
+                    <mfrac><mi>X</mi><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mi>Y</mi></mrow></mfrac>
                     <mo>,</mo>
-                    <msub><mi>z</mi><mi>A</mi></msub>
-                    <mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
-                    <mo stretchy="false">)</mo>
-                    <mo>,</mo>
-                    <mspace width="1em"></mspace>
-                    <mi>B</mi><mo>:</mo>
-                    <mo stretchy="false">(</mo>
+                    <mspace width="1em"/>
                     <msub><mi>y</mi><mi>B</mi></msub>
-                    <mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
-                    <mo>,</mo>
-                    <msub><mi>z</mi><mi>B</mi></msub>
-                    <mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
-                    <mo stretchy="false">)</mo>
+                    <mo>=</mo>
+                    <mfrac><mi>Y</mi><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mi>X</mi></mrow></mfrac>
                   </mrow>
                 </math>
-                <figcaption>相機 A 提供 XZ 分量，相機 B 提供 YZ 分量。</figcaption>
+                <figcaption>精確視差模型：Y 的遠近影響 A 視角的 X，X 的遠近也影響 B 視角的 Y。</figcaption>
               </figure>
               <figure class="equation-card">
                 <math display="block">
                   <mrow>
-                    <msub><mi>z</mi><mi>A</mi></msub>
+                    <msubsup><mi>y</mi><mi>B</mi><mo>*</mo></msubsup>
                     <mo>=</mo>
-                    <mi>Z</mi>
-                    <mo stretchy="false">(</mo>
-                    <mn>1</mn><mo>+</mo><mi>α</mi><mi>Y</mi>
-                    <mo stretchy="false">)</mo>
+                    <mi>s</mi><msub><mi>y</mi><mi>B</mi></msub>
                     <mo>,</mo>
-                    <mspace width="1em"></mspace>
-                    <msub><mi>z</mi><mi>B</mi></msub>
+                    <mspace width="1em"/>
+                    <msubsup><mi>z</mi><mi>B</mi><mo>*</mo></msubsup>
                     <mo>=</mo>
-                    <mi>Z</mi>
-                    <mo stretchy="false">(</mo>
-                    <mn>1</mn><mo>+</mo><mi>β</mi><mi>X</mi>
-                    <mo stretchy="false">)</mo>
+                    <mi>s</mi><msub><mi>z</mi><mi>B</mi></msub><mo>+</mo><mi>b</mi>
                   </mrow>
                 </math>
-                <figcaption>一階視差模型：物體沿相機深度方向移動時，量到的 Z 會有比例變化。</figcaption>
+                <figcaption>B 視角先做比例尺對齊：Y 與 Z 同步套用 scale，Z 再套用 offset。</figcaption>
               </figure>
               <figure class="equation-card">
                 <math display="block">
                   <mrow>
-                    <munder>
-                      <mi>min</mi>
-                      <mrow><mi>α</mi><mo>,</mo><mi>β</mi><mo>,</mo><mi>λ</mi><mo>,</mo><mi>δ</mi></mrow>
-                    </munder>
-                    <mspace width="0.5em"></mspace>
-                    <msub><mo>Σ</mo><mi>t</mi></msub>
-                    <msup>
-                      <mrow>
-                        <mo>[</mo>
-                        <mfrac>
-                          <msub><mi>z</mi><mi>A</mi></msub>
-                          <mrow><mn>1</mn><mo>+</mo><mi>α</mi><mi>Y</mi></mrow>
-                        </mfrac>
-                        <mo>-</mo>
-                        <mfrac>
-                          <mrow><mi>λ</mi><msub><mi>z</mi><mi>B</mi></msub><mo>+</mo><mi>δ</mi></mrow>
-                          <mrow><mn>1</mn><mo>+</mo><mi>β</mi><mi>X</mi></mrow>
-                        </mfrac>
-                        <mo>]</mo>
-                      </mrow>
-                      <mn>2</mn>
-                    </msup>
+                    <mi>Z</mi>
+                    <mo>=</mo>
+                    <mfrac><mn>1</mn><mn>2</mn></mfrac>
+                    <mo>[</mo>
+                    <msub><mi>z</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>Y</mi><mo stretchy="false">)</mo>
+                    <mo>+</mo>
+                    <msubsup><mi>z</mi><mi>B</mi><mo>*</mo></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mi>X</mi><mo stretchy="false">)</mo>
+                    <mo>]</mo>
                   </mrow>
                 </math>
-                <figcaption>自校正目標：讓兩個視角校正後的 Z 軸盡量一致。</figcaption>
+                <figcaption>校正後的 Z 由兩視角共同估計；Z 殘差 RMS 可用來檢查融合品質。</figcaption>
               </figure>
             </div>
             <p>
-              為了處理兩台相機校正後仍可能存在的 Z 軸尺度差與近距離視差，3D 引擎使用
-              Z 軸一致性做自校正：同一個物體在兩個視角中應該有相同的 Z。程式會估計
-              Z 對齊的 scale、offset，以及一階視差修正參數，並回報共同有效幀數與 Z 殘差 RMS。
+              α、β 由整段有效幀的 Huber IRLS 穩健估計；τ 亞幀同步偏移由黃金分割法搜尋。
+              輸出 X、Y、Z 時，每幀依當下深度值逐一換算，並用三次 Hermite 樣條重採樣補齊彎曲軌跡。
+              若拍攝的是近似平面運動，可開啟近似 2D 平面模式，
+              避免把平面軌跡過度解讀成三維視差。
             </p>
           </div>
           <div class="note-panel">
-            <h4>3D 適用場景</h4>
+            <h4>3D 校正與適用場景</h4>
             <ul>
-              <li>需要 X、Y、Z 三維軌跡，但希望用較簡單的雙視角設定完成。</li>
-              <li>兩台攝影機可分別拍到 XZ 與 YZ 分量，且時間能夠同步。</li>
-              <li>想快速比較 3D 軌跡圖、資料表與輸出 CSV/Python 繪圖腳本。</li>
+              <li>原點建議放在兩視角共同的校正基準附近，例如量尺交會點或實驗空間中心。</li>
+              <li>B 視角若從 +X 往 −X 拍攝，畫面水平軸需對應為世界 Y：左側 +Y、右側 −Y。</li>
+              <li>完整 3D 模式適合 X、Y、Z 都明顯變化的軌跡（如拋體、螺旋）。</li>
+              <li>近似 2D 平面模式適合運動主要落在單一平面的情況。</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="content-section compact" id="workflow">
+      <!-- ========== WORKFLOW ========== -->
+      <section class="content-section compact" id="workflow" data-reveal>
         <div class="section-head">
           <p class="section-label">How To Use</p>
           <h2>操作說明</h2>
@@ -265,105 +312,155 @@
             <ol>
               <li>開啟影片，確認 FPS、總幀數與畫面比例。</li>
               <li>使用比例尺與座標工具，設定真實距離、原點與軸向。</li>
-              <li>建立 Point Mass 或其他分析物件，逐幀標記位置。</li>
-              <li>需要精細標記時可使用影片放大縮小與逐幀快捷鍵。</li>
-              <li>可啟用 centroid snap 或 auto track，加快連續幀追蹤。</li>
-              <li>到資料表與圖表檢查位置、速度、加速度，再匯出 CSV。</li>
+              <li>建立 Point Mass，逐幀標記位置（←→ 切換幀，Shift+←→ 跳 10 幀）。</li>
+              <li>啟用智慧吸附（Shift+點擊略過），或按 T 擷取模板、R 連續自動追蹤。</li>
+              <li>到資料表與圖表檢查位置、速度、加速度曲線。</li>
+              <li>匯出 CSV；Ctrl+E 一鍵打包所有資料。</li>
             </ol>
           </article>
 
           <article class="workflow-card">
             <h3>3D Workbench 操作流程</h3>
             <ol>
-              <li>載入相機 A：XZ 視角影片；載入相機 B：YZ 視角影片。</li>
-              <li>兩個視角都設定原點、比例尺與同步幀。</li>
-              <li>在兩個視角追蹤同一物體，保持標記點代表同一物理位置。</li>
-              <li>執行 Z 融合，檢查共同有效幀數、Z 殘差 RMS 與融合摘要。</li>
-              <li>切換到 3D 軌跡圖，使用頂視、正視、側視與等角視角檢查軌跡。</li>
-              <li>匯出資料包，取得 CSV、3D 圖、四視圖、Python 腳本與專案檔。</li>
+              <li>Ctrl+1 載入相機 A（XZ 視角），Ctrl+2 載入相機 B（YZ 視角）。</li>
+              <li>兩個視角都設定原點、比例尺與同步幀；Tab 鍵切換版面。</li>
+              <li>在兩視角追蹤同一物體（T 擷取模板、R 連續追蹤、N 逐幀）。</li>
+              <li>F5 執行 3D 融合；檢查 Z 殘差 RMS 與亞幀同步偏移 τ。</li>
+              <li>F6 切換到 3D 軌跡圖，使用頂視、正視、側視與等角視角檢查。</li>
+              <li>匯出資料包：CSV、3D 圖、四視圖、Python 腳本與專案檔。</li>
             </ol>
           </article>
         </div>
+
+        <div class="shortcut-strip">
+          <p class="section-label shortcut-label">常用快捷鍵</p>
+          <div class="shortcut-grid">
+            <div class="sc-item"><kbd>←</kbd><kbd>→</kbd><span>切換幀</span></div>
+            <div class="sc-item"><kbd>Shift</kbd><kbd>←/→</kbd><span>±10 幀</span></div>
+            <div class="sc-item"><kbd>Space</kbd><span>播放/暫停</span></div>
+            <div class="sc-item"><kbd>T</kbd><span>擷取模板</span></div>
+            <div class="sc-item"><kbd>R</kbd><span>連續追蹤</span></div>
+            <div class="sc-item"><kbd>Tab</kbd><span>切換視角（3D）</span></div>
+            <div class="sc-item"><kbd>F5</kbd><span>執行融合（3D）</span></div>
+            <div class="sc-item"><kbd>Ctrl+E</kbd><span>匯出資料包</span></div>
+          </div>
+        </div>
       </section>
 
-      <section class="content-section" id="downloads">
+      <!-- ========== DOWNLOADS ========== -->
+      <section class="content-section" id="downloads" data-reveal>
         <div class="section-head">
           <p class="section-label">Downloads</p>
           <h2>資源下載與版本資訊</h2>
-          <p>2D 與 3D 可攜版已上傳至 GitHub Releases，下載後解壓縮即可執行；開源資料與 source package 目前先維持未公開。</p>
+          <p>可攜版免安裝，下載 .exe 後直接執行，無需 FFmpeg 手動設置。</p>
         </div>
 
-        <div class="download-list">
-          <div class="download-row">
-            <div>
-              <strong>MotionLab 2D Workbench 可攜版</strong>
-              <span>已上傳至 GitHub Releases，下載後解壓縮即可執行。</span>
+        <div class="dl-cards">
+          <div class="dl-card dl-primary">
+            <div class="dl-card-top">
+              <div>
+                <span class="dl-badge">2D</span>
+                <strong>MotionLab 2D Workbench</strong>
+                <em class="version-tag">v0.6.0</em>
+              </div>
+              <ul class="dl-features">
+                <li>ZNCC 自動追蹤 · 智慧吸附 v2</li>
+                <li>Savitzky-Golay 速度/加速度平滑</li>
+                <li>FFT 頻譜分析 · CSV / Python 匯出</li>
+                <li>Windows 10+ · 免安裝單一 .exe</li>
+              </ul>
             </div>
-            <a class="button" href="https://github.com/changyi123456/MotionLab/releases" target="_blank" rel="noreferrer">GitHub Release</a>
+            <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.6.0/MotionLab.Workbench.0.6.0.exe" target="_blank" rel="noreferrer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>下載 .exe</span>
+            </a>
           </div>
-          <div class="download-row">
-            <div>
-              <strong>MotionLab 3D Workbench 可攜版</strong>
-              <span>已上傳至 GitHub Releases，下載後解壓縮即可執行。</span>
+
+          <div class="dl-card dl-primary">
+            <div class="dl-card-top">
+              <div>
+                <span class="dl-badge dl-badge-3d">3D</span>
+                <strong>MotionLab 3D Workbench</strong>
+                <em class="version-tag">v0.2.0</em>
+              </div>
+              <ul class="dl-features">
+                <li>雙視角 XZ / YZ 融合 · 亞幀同步搜尋</li>
+                <li>Huber IRLS 穩健校正 · 三次 Hermite 重採樣</li>
+                <li>3D 軌跡圖 · 四視圖 · Python 腳本匯出</li>
+                <li>Windows 10+ · 免安裝單一 .exe</li>
+              </ul>
             </div>
-            <a class="button" href="https://github.com/changyi123456/MotionLab/releases" target="_blank" rel="noreferrer">GitHub Release</a>
+            <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.6.0/MotionLab.3D.Workbench.0.2.0.exe" target="_blank" rel="noreferrer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>下載 .exe</span>
+            </a>
           </div>
+        </div>
+
+        <div class="download-list dl-secondary-list">
           <div class="download-row">
             <div>
-              <strong>開源資料與 source package</strong>
-              <span>目前先標示未公開，等之後正式釋出再補下載連結。</span>
+              <strong>MotionLab 3D 原始碼與建置文件</strong>
+              <span>完整 Electron / JavaScript 原始碼、建置設定與技術文件，以 MIT License 授權。</span>
             </div>
-            <a class="button disabled" href="#" aria-disabled="true">未公開</a>
+            <a class="button" href="https://github.com/changyi123456/MotionLab/tree/main/software/motionlab-3d-workbench" target="_blank" rel="noreferrer">查看原始碼</a>
           </div>
           <div class="download-row">
             <div>
               <strong>示範影片與教學資料包</strong>
-              <span>可放範例影片、示範專案、輸出 CSV 與課堂操作講義。</span>
+              <span>範例影片、示範專案、輸出 CSV 與課堂操作講義，整理完成後公開。</span>
             </div>
             <a class="button disabled" href="#" aria-disabled="true">待提供</a>
           </div>
         </div>
+
+        <div class="changelog" id="changelog">
+          <h3 data-en="Release Notes">版本更新紀錄</h3>
+          <div class="changelog-entry">
+            <strong data-en="2D v0.6.0 / 3D v0.2.0 — 2026-06">2D v0.6.0 / 3D v0.2.0 — 2026-06</strong>
+            <ul>
+              <li data-en="Auto Track v2: ZNCC matching robust to lighting changes; single cached read per frame for faster runs.">自動追蹤 v2：改用 ZNCC 比對，抗光線/曝光變化；整窗快取一次讀取，連續追蹤大幅加速。</li>
+              <li data-en="Centroid snap v2: contrast stretch + click-blob priority + background-subtracted sub-pixel weights.">智慧吸附 v2：對比度拉伸、優先選取點擊所在色塊、亞像素權重扣除背景。</li>
+              <li data-en="3D fusion: sub-frame sync (golden-section τ search), Huber-robust calibration, SG velocity/acceleration, cubic resampling.">3D 融合：亞幀同步搜尋（黃金分割 τ）、Huber 穩健校正、SG 速度/加速度、三次內插重採樣。</li>
+              <li data-en="3D UI: camera layout switcher (split / A / B, Tab key), full English localization, more keyboard shortcuts.">3D 介面：相機版面切換（並排 / A / B，Tab 鍵）、完整英文化、更多快捷鍵。</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section class="content-section references" id="references">
+      <!-- ========== REFERENCES ========== -->
+      <section class="content-section references" id="references" data-reveal>
         <div class="section-head">
           <p class="section-label">Technical References</p>
           <h2>技術參考來源</h2>
         </div>
         <p>
-          本網站的操作脈絡與術語整理參考舊 Tracker / Open Source Physics 的公開資源，
-          以及 Tyson Hedrick 的 DLTdv8 公開手冊。MotionLab 的介面與資料流程會以本專案目前的
+          本網站的操作脈絡與術語整理參考 Open Source Physics / Tracker 的公開資源，
+          以及 Tyson Hedrick 的 DLTdv8 公開手冊。MotionLab 的介面與資料流程以本專案目前的
           2D 與 3D 實作為準；這些來源是技術背景與教學脈絡，不表示完全移植或等同於原工具。
         </p>
         <ul class="reference-list">
           <li>
-            <a href="https://opensourcephysics.github.io/tracker-website/index.html" target="_blank" rel="noreferrer">
-              Tracker Video Analysis and Modeling Tool for Physics Education
-            </a>
+            <a href="https://opensourcephysics.github.io/tracker-website/index.html" target="_blank" rel="noreferrer">Tracker Video Analysis and Modeling Tool for Physics Education</a>
             <span>Open Source Physics / Tracker 官方網站與功能說明。</span>
           </li>
           <li>
-            <a href="https://opensourcephysics.github.io/tracker-website/help/gettingstarted.html" target="_blank" rel="noreferrer">
-              Tracker Help: Getting Started
-            </a>
+            <a href="https://opensourcephysics.github.io/tracker-website/help/gettingstarted.html" target="_blank" rel="noreferrer">Tracker Help: Getting Started</a>
             <span>Tracker 典型操作流程：開啟影片、校正、設定座標、追蹤、分析、輸出。</span>
           </li>
           <li>
-            <a href="https://github.com/OpenSourcePhysics/tracker" target="_blank" rel="noreferrer">
-              OpenSourcePhysics / tracker GitHub
-            </a>
+            <a href="https://github.com/OpenSourcePhysics/tracker" target="_blank" rel="noreferrer">OpenSourcePhysics / tracker GitHub</a>
             <span>Tracker 是建立在 Open Source Physics framework 上的影片分析與建模工具。</span>
           </li>
           <li>
-            <a href="https://biomech.web.unc.edu/dltdv8_manual/" target="_blank" rel="noreferrer">
-              DLTdv8 online manual
-            </a>
-            <span>確認名稱為 DLTdv8，說明 DLT coefficients、2D/3D DLT 校正與追蹤概念。</span>
+            <a href="https://biomech.web.unc.edu/dltdv8_manual/" target="_blank" rel="noreferrer">DLTdv8 online manual</a>
+            <span>說明 DLT coefficients、2D/3D DLT 校正與追蹤概念（Tyson Hedrick）。</span>
           </li>
         </ul>
       </section>
 
-      <section class="content-section author-preview">
+      <!-- ========== AUTHOR PREVIEW ========== -->
+      <section class="content-section author-preview" data-reveal>
         <div>
           <p class="section-label" data-en="About The Author">About The Author</p>
           <h2 data-en="Teacher Chang-Yi Jiang">江長屹老師</h2>
@@ -375,7 +472,11 @@
 
     <footer class="site-footer">
       <span>MotionLab Tracker Guide</span>
-      <span>Technical documentation site draft</span>
+      <div class="footer-links">
+        <a href="https://github.com/changyi123456/MotionLab" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="./author.html">作者資訊</a>
+        <span class="footer-copy">© 2026 MotionLab · aiphysicsteacher</span>
+      </div>
     </footer>
 
     <script src="./script.js"></script>

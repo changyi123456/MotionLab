@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>MotionLab 3D Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">MotionLab 3D Workbench</div>
+    <a class="creator-brand" href="https://www.instagram.com/aiphysicsteacher/" target="_blank" rel="noreferrer" title="Instagram @aiphysicsteacher">
+      <img class="creator-logo" src="./assets/aiphysics-teacher-logo.png" alt="AiPhysics Teacher logo">
+      <div class="creator-text">
+        <strong>aiphysicsteacher</strong>
+        <span>Copyright © 江長屹老師. All rights reserved.</span>
+      </div>
+      <img class="creator-qr" src="./assets/aiphysicsteacher-ig-qr.jpg" alt="Instagram QR code for aiphysicsteacher">
+    </a>
+    <div class="topbar-actions">
+      <button data-action="open-A" data-i18n="loadCamA">載入相機 A (XZ 視角)</button>
+      <button data-action="open-B" data-i18n="loadCamB">載入相機 B (YZ 視角)</button>
+      <span class="sep"></span>
+      <button data-action="run-fusion" class="primary" data-i18n="runFusion">執行 3D 融合</button>
+      <button data-action="toggle-plane-mode" id="planeModeBtn" class="mode-toggle" data-i18n="planeMode" aria-pressed="false">近似 2D 平面模式</button>
+      <button data-action="show-3d" data-i18n="show3D">顯示 3D 軌跡</button>
+      <span class="sep"></span>
+      <button data-action="open-demo" data-i18n="genDemo">產生示範影片</button>
+      <span class="sep"></span>
+      <button data-action="undo" id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶</button>
+      <button data-action="redo" id="redoBtn" title="Redo (Ctrl+Y)" disabled>↷</button>
+      <span class="sep"></span>
+      <button data-action="export" data-i18n="export">匯出</button>
+      <button data-action="save" data-i18n="saveProj">儲存專案</button>
+      <button data-action="open-project" data-i18n="openProj">開啟專案</button>
+      <span class="sep"></span>
+      <button data-action="theme-toggle" id="themeToggleBtn" title="Toggle theme (Ctrl+T)" style="min-width:32px">☾</button>
+      <button data-action="lang-toggle" id="langToggleBtn" title="Language" style="min-width:32px">EN</button>
+      <button data-action="show-help" id="helpBtn" title="Shortcuts (F1)" style="min-width:28px">?</button>
+    </div>
+  </header>
+
+  <div class="cam-tabs" id="camTabs">
+    <button class="cam-tab active" data-layout="split" data-i18n="layoutSplit">並排顯示</button>
+    <button class="cam-tab" data-layout="A" data-i18n="layoutCamA">相機 A</button>
+    <button class="cam-tab" data-layout="B" data-i18n="layoutCamB">相機 B</button>
+    <span class="cam-tabs-hint" data-i18n="layoutHint">(Tab 鍵快速切換)</span>
+  </div>
+
+  <main class="workspace" id="workspace">
+    <section class="view-pane" id="paneA">
+      <div class="view-header">
+        <span class="view-title">相機 A — XZ 平面 (橫軸 X, 縱軸 Z)</span>
+        <span class="view-meta" id="metaA">未載入</span>
+      </div>
+      <div class="video-stage" id="stageA">
+        <canvas class="frame-canvas" id="canvasA" width="800" height="600"></canvas>
+        <canvas class="overlay-canvas" id="overlayA" width="800" height="600"></canvas>
+        <div class="empty-hint" id="emptyA">點擊上方「載入相機 A」開啟拍攝 XZ 平面的影片</div>
+        <div class="progress-bar" id="progressA"><div class="progress-fill"></div><span class="progress-label"></span></div>
+      </div>
+      <div class="view-controls">
+        <div class="ctrl-row">
+          <button data-slot="A" data-act="prev">◀</button>
+          <button data-slot="A" data-act="play">▶</button>
+          <button data-slot="A" data-act="next">▶▶</button>
+          <input type="range" id="seekA" min="0" max="100" value="0">
+          <span class="frame-label" id="frameLabelA">0 / 0</span>
+        </div>
+        <div class="ctrl-row">
+          <label>FPS <input type="number" id="fpsA" value="30" min="1" max="240" step="0.01"></label>
+          <label>同步幀 <input type="number" id="syncA" value="0" min="0"></label>
+          <button data-slot="A" data-act="set-sync">設為當前幀</button>
+        </div>
+        <div class="ctrl-row">
+          <label class="tool-mode">
+            <input type="radio" name="modeA" value="origin"> 設原點
+          </label>
+          <label class="tool-mode">
+            <input type="radio" name="modeA" value="scale"> 比例尺
+          </label>
+          <label class="tool-mode">
+            <input type="radio" name="modeA" value="track" checked> 追蹤點
+          </label>
+          <button data-slot="A" data-act="reset-track">清除追蹤</button>
+        </div>
+        <div class="ctrl-row">
+          <label><input type="checkbox" id="snapA" checked> 智慧吸附</label>
+          <label>ROI <input type="number" id="snapRA" value="20" min="5" max="80" step="1" style="width:55px;"> px</label>
+          <label>模式 <select id="snapModeA" style="font-size:11px;">
+            <option value="auto">auto</option>
+            <option value="bright">亮點</option>
+            <option value="dark">暗點</option>
+          </select></label>
+          <span style="font-size:10px;color:var(--text-muted);">(Shift 點擊=不吸附)</span>
+        </div>
+        <div class="ctrl-row calib-row" id="calibRowA">
+          <span>原點: <span id="originA">未設</span></span>
+          <span>比例: <span id="scaleA">未設</span></span>
+          <span>已知距離 <input type="number" id="knownDistA" value="1.0" step="0.001" min="0.001" style="width:60px"> m</span>
+          <span>(px: <span id="pixDistA">—</span>)</span>
+          <span>追蹤點: <span id="trackCountA">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-pane" id="paneB">
+      <div class="view-header">
+        <span class="view-title">相機 B — YZ 平面 (畫面橫軸 -Y, 輸出世界 Y)</span>
+        <span class="view-meta" id="metaB">未載入</span>
+      </div>
+      <div class="video-stage" id="stageB">
+        <canvas class="frame-canvas" id="canvasB" width="800" height="600"></canvas>
+        <canvas class="overlay-canvas" id="overlayB" width="800" height="600"></canvas>
+        <div class="empty-hint" id="emptyB">點擊上方「載入相機 B」開啟拍攝 YZ 平面的影片</div>
+        <div class="progress-bar" id="progressB"><div class="progress-fill"></div><span class="progress-label"></span></div>
+      </div>
+      <div class="view-controls">
+        <div class="ctrl-row">
+          <button data-slot="B" data-act="prev">◀</button>
+          <button data-slot="B" data-act="play">▶</button>
+          <button data-slot="B" data-act="next">▶▶</button>
+          <input type="range" id="seekB" min="0" max="100" value="0">
+          <span class="frame-label" id="frameLabelB">0 / 0</span>
+        </div>
+        <div class="ctrl-row">
+          <label>FPS <input type="number" id="fpsB" value="30" min="1" max="240" step="0.01"></label>
+          <label>同步幀 <input type="number" id="syncB" value="0" min="0"></label>
+          <button data-slot="B" data-act="set-sync">設為當前幀</button>
+        </div>
+        <div class="ctrl-row">
+          <label class="tool-mode">
+            <input type="radio" name="modeB" value="origin"> 設原點
+          </label>
+          <label class="tool-mode">
+            <input type="radio" name="modeB" value="scale"> 比例尺
+          </label>
+          <label class="tool-mode">
+            <input type="radio" name="modeB" value="track" checked> 追蹤點
+          </label>
+          <button data-slot="B" data-act="reset-track">清除追蹤</button>
+        </div>
+        <div class="ctrl-row">
+          <label><input type="checkbox" id="snapB" checked> 智慧吸附</label>
+          <label>ROI <input type="number" id="snapRB" value="20" min="5" max="80" step="1" style="width:55px;"> px</label>
+          <label>模式 <select id="snapModeB" style="font-size:11px;">
+            <option value="auto">auto</option>
+            <option value="bright">亮點</option>
+            <option value="dark">暗點</option>
+          </select></label>
+          <span style="font-size:10px;color:var(--text-muted);">(Shift 點擊=不吸附)</span>
+        </div>
+        <div class="ctrl-row calib-row" id="calibRowB">
+          <span>原點: <span id="originB">未設</span></span>
+          <span>比例: <span id="scaleB">未設</span></span>
+          <span>已知距離 <input type="number" id="knownDistB" value="1.0" step="0.001" min="0.001" style="width:60px"> m</span>
+          <span>(px: <span id="pixDistB">—</span>)</span>
+          <span>追蹤點: <span id="trackCountB">0</span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="row-resizer" id="rowResizer" title="Drag to resize panels"></div>
+
+  <section class="bottom-panel" id="bottomPanel">
+    <div class="bottom-tabs">
+      <button class="tab active" data-tab="fusion">融合結果</button>
+      <button class="tab" data-tab="plot3d">3D 軌跡圖</button>
+      <button class="tab" data-tab="data">資料表</button>
+      <button class="tab" data-tab="auto">自動追蹤</button>
+      <button class="tab" data-tab="log">日誌</button>
+    </div>
+    <div class="bottom-content">
+      <div class="tab-panel active" data-panel="fusion">
+        <div class="fusion-summary">
+          <div class="kpi"><label>同步幀差</label><span id="kpiSyncDiff">—</span></div>
+          <div class="kpi"><label>視差校正 α (相機 A)</label><span id="kpiAlpha">—</span></div>
+          <div class="kpi"><label>視差校正 β (相機 B)</label><span id="kpiBeta">—</span></div>
+          <div class="kpi"><label>Z 對齊 scale</label><span id="kpiScale">—</span></div>
+          <div class="kpi"><label>Z 對齊 offset</label><span id="kpiOffset">—</span></div>
+          <div class="kpi"><label>Z 殘差 RMS</label><span id="kpiResid">—</span></div>
+          <div class="kpi"><label>共同有效幀數</label><span id="kpiCommon">—</span></div>
+        </div>
+        <div class="fusion-quality" id="fusionQuality">尚未執行融合。請在兩個視角各自完成原點、比例尺、追蹤點與同步幀設定後,按上方「執行 3D 融合」。</div>
+      </div>
+      <div class="tab-panel" data-panel="plot3d">
+        <div class="plot3d-toolbar">
+          <button data-act="plot-reset-view">重設視角</button>
+          <button data-act="plot-top">頂視 (XY)</button>
+          <button data-act="plot-front">正視 (XZ)</button>
+          <button data-act="plot-side">側視 (YZ)</button>
+          <button data-act="plot-iso">等角斜視</button>
+          <span class="sep"></span>
+          <label><input type="checkbox" id="showPoints" checked> 顯示點</label>
+          <label><input type="checkbox" id="showLine" checked> 連線</label>
+          <label><input type="checkbox" id="showAxes" checked> 座標軸</label>
+        </div>
+        <canvas id="plot3dCanvas" width="1200" height="500"></canvas>
+      </div>
+      <div class="tab-panel" data-panel="data">
+        <div class="data-toolbar">
+          <span id="dataInfo">尚無資料</span>
+        </div>
+        <div class="data-table-wrap"><table id="dataTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="tab-panel" data-panel="auto">
+        <div class="auto-track-grid">
+          <div class="auto-track-col" data-slot="A">
+            <h4>Camera A</h4>
+            <div class="field-grid two">
+              <label>Template (px) <input type="number" id="autoTplA" value="30" min="8" max="120" step="1"></label>
+              <label>Search (px) <input type="number" id="autoSrA" value="50" min="8" max="200" step="1"></label>
+              <label>Threshold <input type="number" id="autoThA" value="60" min="0" max="100" step="1"></label>
+              <label>Evolve (%) <input type="number" id="autoEvA" value="10" min="0" max="100" step="1"></label>
+              <label>Tether (%) <input type="number" id="autoTeA" value="5" min="0" max="100" step="1"></label>
+            </div>
+            <div class="check-row" style="margin-top:6px;display:flex;gap:14px;flex-wrap:wrap">
+              <label><input type="checkbox" id="autoSubA" checked> Sub-pixel refine</label>
+              <label><input type="checkbox" id="autoXOA"> X-only search</label>
+              <label><input type="checkbox" id="autoStA" checked> Stop on poor match</label>
+            </div>
+            <div class="button-row" style="margin-top:8px">
+              <button data-slot="A" data-act="auto-mark" class="primary">★ Mark template (click in video)</button>
+              <button data-slot="A" data-act="auto-next">▶ Next frame</button>
+              <button data-slot="A" data-act="auto-run" id="autoRunBtnA">▶▶ Run</button>
+            </div>
+            <div class="auto-status" id="autoStatusA">Status: not ready</div>
+            <canvas id="autoTplPreviewA" width="60" height="60" class="auto-tpl-preview"></canvas>
+          </div>
+          <div class="auto-track-col" data-slot="B">
+            <h4>Camera B</h4>
+            <div class="field-grid two">
+              <label>Template (px) <input type="number" id="autoTplB" value="30" min="8" max="120" step="1"></label>
+              <label>Search (px) <input type="number" id="autoSrB" value="50" min="8" max="200" step="1"></label>
+              <label>Threshold <input type="number" id="autoThB" value="60" min="0" max="100" step="1"></label>
+              <label>Evolve (%) <input type="number" id="autoEvB" value="10" min="0" max="100" step="1"></label>
+              <label>Tether (%) <input type="number" id="autoTeB" value="5" min="0" max="100" step="1"></label>
+            </div>
+            <div class="check-row" style="margin-top:6px;display:flex;gap:14px;flex-wrap:wrap">
+              <label><input type="checkbox" id="autoSubB" checked> Sub-pixel refine</label>
+              <label><input type="checkbox" id="autoXOB"> X-only search</label>
+              <label><input type="checkbox" id="autoStB" checked> Stop on poor match</label>
+            </div>
+            <div class="button-row" style="margin-top:8px">
+              <button data-slot="B" data-act="auto-mark" class="primary">★ Mark template (click in video)</button>
+              <button data-slot="B" data-act="auto-next">▶ Next frame</button>
+              <button data-slot="B" data-act="auto-run" id="autoRunBtnB">▶▶ Run</button>
+            </div>
+            <div class="auto-status" id="autoStatusB">Status: not ready</div>
+            <canvas id="autoTplPreviewB" width="60" height="60" class="auto-tpl-preview"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="log">
+        <pre id="logArea"></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="statusbar">
+    <span id="statusFfmpeg">FFmpeg: 偵測中…</span>
+    <span class="sep"></span>
+    <span id="statusFusion">融合: 未執行</span>
+    <span class="sep"></span>
+    <span id="statusVersion">v0.1.0</span>
+  </footer>
+
+  <div class="modal" id="docModal" hidden>
+    <div class="modal-card">
+      <header><h3 id="docTitle">文件</h3><button data-act="close-doc">×</button></header>
+      <div class="modal-body" id="docBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="scaleModal" hidden>
+    <div class="modal-card small">
+      <header><h3>輸入兩點實際距離</h3><button data-act="close-scale">×</button></header>
+      <div class="modal-body">
+        <label>距離(公尺)<input type="number" id="scaleInput" step="0.001" value="1.0"></label>
+        <div class="modal-actions">
+          <button data-act="confirm-scale" class="primary">確定</button>
+          <button data-act="close-scale">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="demoModal" hidden>
+    <div class="modal-card">
+      <header><h3>產生 3D 示範影片</h3><button data-act="close-demo">×</button></header>
+      <div class="modal-body">
+        <p style="margin-top:0;color:var(--text-muted);font-size:12px;">
+          產生一段已知的 3D 運動,從兩個正交相機渲染成 MP4,並輸出 ground-truth CSV(可直接當 Python 腳本的 theory.csv)。
+        </p>
+        <label>場景
+          <select id="demoScene"></select>
+        </label>
+        <p id="demoSceneDesc" style="font-size:11px;color:var(--text-muted);margin:-4px 0 8px;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <label>FPS<select id="demoFps"><option>30</option><option selected>60</option></select></label>
+          <label>持續時間 (秒)<input type="number" id="demoDuration" value="3" min="0.5" max="10" step="0.5"></label>
+          <label>解析度<select id="demoRes">
+            <option value="640x480">640 × 480</option>
+            <option value="800x600" selected>800 × 600</option>
+            <option value="1280x720">1280 × 720</option>
+          </select></label>
+          <label>相機距離 (m)<input type="number" id="demoDistance" value="5" min="1.5" max="50" step="0.5">
+            <span style="font-size:10px;color:var(--text-muted);">小=視差強,大=接近正射</span>
+          </label>
+          <label>球體半徑 (m)<input type="number" id="demoBall" value="0.04" min="0.01" max="0.2" step="0.01"></label>
+          <label>位置雜訊 (px)<input type="number" id="demoNoise" value="0" min="0" max="5" step="0.5"></label>
+        </div>
+        <div id="demoProgress" style="margin-top:10px;font-size:12px;color:var(--text-muted);min-height:20px;"></div>
+        <div class="modal-actions">
+          <button data-act="generate-demo" class="primary">產生並存檔</button>
+          <button data-act="close-demo">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="src/fusion.js"></script>
+  <script src="src/plot3d.js"></script>
+  <script src="src/export.js"></script>
+  <script src="src/demo.js"></script>
+  <script src="src/centroid.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

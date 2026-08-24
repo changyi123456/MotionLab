@@ -1,0 +1,49 @@
+{
+  "name": "motionlab-3d-workbench",
+  "version": "0.2.0",
+  "description": "Dual-view 3D motion analysis: track XZ and YZ videos, fuse via Z self-calibration, plot XYZ trajectory.",
+  "author": "MotionLab",
+  "license": "MIT",
+  "repository": "https://github.com/changyi123456/MotionLab",
+  "main": "electron/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "tw.motionlab.workbench3d",
+    "productName": "MotionLab 3D Workbench",
+    "files": [
+      "index.html",
+      "styles.css",
+      "src/**/*",
+      "electron/**/*",
+      "docs/**/*",
+      "assets/**/*",
+      "README.md",
+      "FFMPEG-NOTICE.md",
+      "LICENSE-NOTICE.md"
+    ],
+    "extraResources": [
+      { "from": "ffmpeg", "to": "ffmpeg", "filter": ["**/*"] }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "motionlab3d",
+        "name": "MotionLab 3D Project",
+        "description": "MotionLab 3D dual-view project"
+      }
+    ],
+    "win": {
+      "icon": "assets/aiphysics-teacher-logo.png",
+      "signAndEditExecutable": false,
+      "target": ["portable"]
+    }
+  },
+  "devDependencies": {
+    "electron": "^38.1.0",
+    "electron-builder": "^25.1.8"
+  }
+}

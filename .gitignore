@@ -1,0 +1,11 @@
+.DS_Store
+.netlify/
+*.log
+
+# Node/Electron build products
+**/node_modules/
+**/dist/
+**/out/
+
+# Third-party FFmpeg binary is distributed in GitHub Releases, not in Git.
+**/ffmpeg/bin/ffmpeg.exe
