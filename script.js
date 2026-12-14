@@ -21,7 +21,7 @@ const indexTranslations = [
   {
     selector: ".intro-copy > p:not(.section-label)",
     text:
-      "MotionLab 2D / 3D Workbench is a physics experiment video-tracking tool for high school classrooms and inquiry-based labs. The portable .exe requires no installation — ZNCC auto-tracking, robust 3D fusion, and one-click CSV / Python export included.",
+      "MotionLab 2D / 3D Workbench is a physics experiment video-tracking tool for high school classrooms and inquiry-based labs. Track offline on Windows and macOS, fuse two views in 3D and export CSV or Python scripts.",
   },
   { selector: ".intro-actions .button.primary", text: "Download Now" },
   { selector: ".intro-actions .button:not(.primary)", text: "See Workflow" },
@@ -38,8 +38,8 @@ const indexTranslations = [
     text: "Dual-view XZ / YZ tracking with depth calibration and 3D trajectory output.",
   },
   // Feature strip
-  { selector: ".fcard:nth-child(1) h3", text: "ZNCC Auto Track" },
-  { selector: ".fcard:nth-child(1) p", text: "ZNCC template matching — robust to lighting changes; single cached frame read for fast continuous tracking." },
+  { selector: ".fcard:nth-child(1) h3", text: "Smart tracking" },
+  { selector: ".fcard:nth-child(1) p", text: "Mark two frames, track in both directions and review unusual points before applying." },
   { selector: ".fcard:nth-child(2) h3", text: "Robust 3D Fusion" },
   { selector: ".fcard:nth-child(2) p", text: "Sub-frame sync search, Huber IRLS outlier rejection, SG velocity smoothing, cubic Hermite resampling." },
   { selector: ".fcard:nth-child(3) h3", text: "One-click Export" },
@@ -196,21 +196,19 @@ const indexTranslations = [
   { selector: "#downloads .section-head h2", text: "Downloads And Release Status" },
   {
     selector: "#downloads .section-head p:not(.section-label)",
-    text: "Both portable packages are available on GitHub Releases — no installation needed, just download and run.",
+    text: "Choose 2D for one camera or 3D for two synchronized views. Both include FFmpeg and process videos locally. No API key required.",
   },
   // Download cards
   { selector: ".dl-card:nth-child(1) strong", text: "MotionLab 2D Workbench" },
-  { selector: ".dl-card:nth-child(1) .dl-features li:nth-child(1)", text: "ZNCC auto-track · Smart centroid snap v2" },
+  { selector: ".dl-card:nth-child(1) .dl-features li:nth-child(1)", text: "Bidirectional tracking · Rotating objects and silhouettes" },
   { selector: ".dl-card:nth-child(1) .dl-features li:nth-child(2)", text: "Savitzky-Golay velocity / acceleration smoothing" },
   { selector: ".dl-card:nth-child(1) .dl-features li:nth-child(3)", text: "FFT spectrum analysis · CSV / Python export" },
-  { selector: ".dl-card:nth-child(1) .dl-features li:nth-child(4)", text: "Windows 10+ · Portable single .exe" },
-  { selector: ".dl-card:nth-child(1) .dl-btn span", text: "Download .exe" },
+  { selector: ".dl-card:nth-child(1) .dl-features li:nth-child(4)", text: "Windows 10+ (x64) · macOS 12+" },
   { selector: ".dl-card:nth-child(2) strong", text: "MotionLab 3D Workbench" },
-  { selector: ".dl-card:nth-child(2) .dl-features li:nth-child(1)", text: "Dual-view XZ / YZ fusion · sub-frame sync search" },
+  { selector: ".dl-card:nth-child(2) .dl-features li:nth-child(1)", text: "Cross-camera guidance · XZ / YZ fusion" },
   { selector: ".dl-card:nth-child(2) .dl-features li:nth-child(2)", text: "Huber IRLS robust calibration · cubic Hermite resampling" },
   { selector: ".dl-card:nth-child(2) .dl-features li:nth-child(3)", text: "3D trajectory plot · four-view image · Python export" },
-  { selector: ".dl-card:nth-child(2) .dl-features li:nth-child(4)", text: "Windows 10+ · Portable single .exe" },
-  { selector: ".dl-card:nth-child(2) .dl-btn span", text: "Download .exe" },
+  { selector: ".dl-card:nth-child(2) .dl-features li:nth-child(4)", text: "Windows 10+ (x64) · macOS 12+" },
   { selector: ".download-row:nth-child(1) strong", text: "MotionLab 3D Source Code And Build Documentation" },
   {
     selector: ".download-row:nth-child(1) span",

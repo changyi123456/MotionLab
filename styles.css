@@ -1047,3 +1047,19 @@ kbd {
   .dl-cards { grid-template-columns: 1fr; }
   .shortcut-grid { gap: 8px 14px; }
 }
+
+/* Platform downloads and setup */
+.dl-platforms { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(152px,100%),1fr)); gap:10px; }
+.dl-platforms .dl-btn { display:flex;align-items:center;justify-content:center;padding:0 12px; }
+.dl-platforms small { font-size:12px; font-weight:500; }
+.dl-platforms .dl-mac { color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.5px var(--accent); }
+.dl-platforms .dl-mac:hover { color:var(--ink);background:rgba(15,124,140,.12); }
+.install-guide { margin:20px 0; padding:19px 23px; border:1px solid var(--line); border-radius:12px; background:rgba(15,124,140,.045); text-align:left; scroll-margin-top:84px; }
+.install-guide h3 { margin:0 0 10px; color:var(--ink); font-size:19px; }
+.install-guide ol { padding-left:1.45em; margin:0; }
+.install-guide li,.install-guide p { font-size:15px; line-height:1.78; margin:6px 0; color:var(--ink); }
+.install-guide li::marker { color:var(--accent);font-weight:750; }
+.install-guide summary { cursor:pointer; font-size:14px; font-weight:600; }
+.install-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin:12px 0; }
+.install-links a { color:var(--accent);text-decoration:underline; text-underline-offset:4px; font-weight:650; font-size:14px; }
+@media(max-width:560px){.install-guide{padding:16px}.dl-card{padding:18px}.dl-platforms{grid-template-columns:1fr}}

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f7c8c" />
     <title>MotionLab Tracker 技術與操作指南</title>
-    <meta name="description" content="MotionLab 2D / 3D Workbench 的運算原理、操作流程與下載。免安裝單一 .exe，支援 ZNCC 自動追蹤、Huber 穩健 3D 融合與 CSV 匯出，適合高中物理實驗與探究課程。" />
+    <meta name="description" content="MotionLab 2D / 3D Workbench 的運算原理、操作流程與下載。支援 Windows 和 macOS、離線智慧追蹤與 ZNCC 模板比對、Huber 穩健 3D 融合與 CSV 匯出，適合高中物理實驗與探究課程。" />
     <meta name="robots" content="index, follow" />
     <meta property="og:title" content="MotionLab Tracker 技術與操作指南" />
-    <meta property="og:description" content="MotionLab 2D / 3D Tracker：ZNCC 自動追蹤、雙視角 XYZ 融合、CSV 匯出。免安裝可攜版，適合物理課堂與科展研究。" />
+    <meta property="og:description" content="MotionLab 2D / 3D Tracker：ZNCC 自動追蹤、雙視角 XYZ 融合、CSV 匯出。支援 Windows 及 macOS，適合物理課堂與科展研究。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://motionlab-tracker-guide.netlify.app/" />
     <meta property="og:image" content="https://motionlab-tracker-guide.netlify.app/assets/app-3d.webp" />
@@ -31,7 +31,7 @@
       "@type": "SoftwareApplication",
       "name": "MotionLab Workbench",
       "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Windows 10+",
+      "operatingSystem": ["Windows 10+ (x64)", "macOS 12+ (Apple Silicon and Intel)"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
       "url": "https://motionlab-tracker-guide.netlify.app/",
       "author": { "@type": "Person", "name": "Chang-Yi Jiang" }
@@ -66,7 +66,7 @@
           <h1>MotionLab Tracker<br>技術與操作指南</h1>
           <p>
             MotionLab 2D / 3D Workbench 是為高中物理實驗與探究課程設計的影片追蹤工具。
-            可攜版免安裝、開箱即用，提供 ZNCC 自動追蹤、雙視角 3D 融合、Savitzky-Golay
+            支援 Windows 和 macOS。提供離線智慧追蹤、ZNCC 模板比對、雙視角 3D 融合、Savitzky-Golay
             速度加速度平滑與一鍵匯出 CSV / Python 腳本。
           </p>
           <div class="intro-actions">
@@ -105,8 +105,8 @@
             </svg>
           </div>
           <div>
-            <h3 data-en="ZNCC Auto Track">智慧自動追蹤</h3>
-            <p data-en="ZNCC template matching — robust to lighting changes and fast with a single cached frame read.">ZNCC 模板比對，抗光線/曝光變化；整窗快取一次讀取，連續追蹤大幅加速。</p>
+            <h3 data-en="Smart tracking">智慧追蹤</h3>
+            <p data-en="Mark two frames, track in both directions and review unusual points before applying.">先標記兩幀，再雙向追蹤移動或旋轉中的物體。套用前可逐幀檢查異常。</p>
           </div>
         </article>
         <article class="fcard">
@@ -332,6 +332,16 @@
           </article>
         </div>
 
+        <section id="smart-tracking" class="install-guide">
+          <h3 data-en="Smart tracking in three steps">智慧追蹤三步驟</h3>
+          <ol>
+            <li data-en="Use a fixed camera. In Smart tracking, set the range, appearance and approximate diameter. Click the same target center in two frames. Use adjacent frames near the start for forward tracking, or near the end for reverse.">用固定鏡頭拍攝，點「智慧追蹤」，設定起訖幀、目標外觀及直徑。正向從開頭、反向從結尾選兩個相鄰影格，分別點一下同一物體的中心。</li>
+            <li data-en="Preview the track. Both compares forward and reverse detections. Next issue goes to jumps, lost targets or disagreements. Click to correct or confirm a measured point.">選「預覽追蹤」。雙向模式會比對正反向結果。點「下一個異常」檢查跳點、漏追或重新搜尋的結果，可直接點畫面修正或按「採用此點」。</li>
+            <li data-en="Apply to add accepted points. Existing marks are protected. Unconfirmed detections and missing measurements stay blank. Undo removes the batch.">按「套用」加入已確認的點。既有標記會保留，未確認的異常點和未量到的位置留白。需要時可一次復原。</li>
+          </ol>
+          <p data-en="In 3D, set both origins, scales, frame rates and sync frames. Track one view, then enable its height as a guide in the second view. Run fusion after applying.">3D 請先設定兩側原點、比例尺、幀率及同步幀。先追蹤其中一側，再到另一側勾選「參考相機的高度」。套用後重新執行 3D 融合。</p>
+        </section>
+
         <div class="shortcut-strip">
           <p class="section-label shortcut-label">常用快捷鍵</p>
           <div class="shortcut-grid">
@@ -352,7 +362,7 @@
         <div class="section-head">
           <p class="section-label">Downloads</p>
           <h2>資源下載與版本資訊</h2>
-          <p>可攜版免安裝，下載 .exe 後直接執行，無需 FFmpeg 手動設置。</p>
+          <p>單一視角選 2D，兩台相機同步拍攝選 3D。兩款皆內建 FFmpeg，追蹤全程在電腦上執行，無需 API 金鑰。</p>
         </div>
 
         <div class="dl-cards">
@@ -361,19 +371,19 @@
               <div>
                 <span class="dl-badge">2D</span>
                 <strong>MotionLab 2D Workbench</strong>
-                <em class="version-tag">v0.6.0</em>
+                <em class="version-tag">v0.7.0</em>
               </div>
               <ul class="dl-features">
-                <li>ZNCC 自動追蹤 · 智慧吸附 v2</li>
+                <li>雙向智慧追蹤 · 旋轉物體與一般輪廓</li>
                 <li>Savitzky-Golay 速度/加速度平滑</li>
                 <li>FFT 頻譜分析 · CSV / Python 匯出</li>
-                <li>Windows 10+ · 免安裝單一 .exe</li>
+                <li>Windows 10+ (x64) · macOS 12+</li>
               </ul>
             </div>
-            <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.6.0/MotionLab.Workbench.0.6.0.exe" target="_blank" rel="noreferrer">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>下載 .exe</span>
-            </a>
+            <div class="dl-platforms">
+              <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.Workbench.0.7.0.exe" aria-label="MotionLab 2D Windows x64 .exe"><span>Windows</span><small>.exe</small></a>
+              <a class="button dl-btn dl-mac" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.Workbench.0.7.0.mac-universal.zip" aria-label="MotionLab 2D macOS Universal .zip"><span>Mac</span><small>.zip</small></a>
+            </div>
           </div>
 
           <div class="dl-card dl-primary">
@@ -381,21 +391,38 @@
               <div>
                 <span class="dl-badge dl-badge-3d">3D</span>
                 <strong>MotionLab 3D Workbench</strong>
-                <em class="version-tag">v0.2.0</em>
+                <em class="version-tag">v0.3.0</em>
               </div>
               <ul class="dl-features">
-                <li>雙視角 XZ / YZ 融合 · 亞幀同步搜尋</li>
+                <li>雙視角高度輔助追蹤 · XZ / YZ 融合</li>
                 <li>Huber IRLS 穩健校正 · 三次 Hermite 重採樣</li>
                 <li>3D 軌跡圖 · 四視圖 · Python 腳本匯出</li>
-                <li>Windows 10+ · 免安裝單一 .exe</li>
+                <li>Windows 10+ (x64) · macOS 12+</li>
               </ul>
             </div>
-            <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.6.0/MotionLab.3D.Workbench.0.2.0.exe" target="_blank" rel="noreferrer">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>下載 .exe</span>
-            </a>
+            <div class="dl-platforms">
+              <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.3D.Workbench.0.3.0.exe" aria-label="MotionLab 3D Windows x64 .exe"><span>Windows</span><small>.exe</small></a>
+              <a class="button dl-btn dl-mac" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.3D.Workbench.0.3.0.mac-universal.zip" aria-label="MotionLab 3D macOS Universal .zip"><span>Mac</span><small>.zip</small></a>
+            </div>
           </div>
         </div>
+
+        <section class="install-guide" id="mac-install">
+          <h3 data-en="Install on a Mac">Mac 版安裝指引</h3>
+          <ol>
+            <li data-en="Choose Mac (.zip) for 2D or 3D. One universal app supports Apple silicon and Intel on macOS 12 or later.">依需求下載 2D 或 3D 的 Mac 版（.zip）。macOS 12 以上的 Apple 晶片和 Intel Mac 都使用同一個檔案。</li>
+            <li data-en="Double-click the ZIP in Downloads. Drag the extracted MotionLab app into Applications, then open it from there.">在「下載項目」按兩下 ZIP 解壓縮，將 MotionLab App 拖進「應用程式」，再從該處開啟。</li>
+            <li data-en="These builds have a local signature only, without Apple Developer ID or notarization. If macOS cannot verify the developer, check the source and SHA-256 first. Follow Apple’s guidance for this app only. Stop if the file is damaged, flagged as harmful or the hash differs.">此版採本機簽署，沒有 Apple Developer ID，也未經 Apple 公證。若系統無法驗證開發者，先確認來源及 SHA-256，再依 Apple 指引查看「系統設定」的「隱私權與安全性」。若顯示檔案損毀、有害或校驗碼不符，請勿開啟。</li>
+          </ol>
+          <div class="install-links">
+            <a href="https://support.apple.com/zh-tw/102445" data-en="Apple’s guide to safely opening apps">Apple 官方安全開啟說明</a>
+            <a href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/SHA256SUMS.txt" data-en="SHA-256 checksums">SHA-256 檔案校驗碼</a>
+          </div>
+          <details><summary data-en="How do I check the downloaded ZIP?">怎麼核對 Mac 下載檔？</summary>
+            <p data-en="In Terminal, type shasum -a 256 followed by a space. Drag the ZIP into Terminal and press Return. Compare all 64 characters with the matching file in the checksum list.">打開「終端機」，輸入 shasum -a 256 並空一格，將 ZIP 拖進視窗後按 Return，核對結果是否與清單中同名檔案的 64 個字元完全相符。</p>
+          </details>
+          <p data-en="On Windows, open the portable .exe directly. Use the in-app Open Video button to start.">Windows 版免安裝，直接開啟 .exe，再從程式內載入影片。</p>
+        </section>
 
         <div class="download-list dl-secondary-list">
           <div class="download-row">
@@ -416,6 +443,14 @@
 
         <div class="changelog" id="changelog">
           <h3 data-en="Release Notes">版本更新紀錄</h3>
+          <div class="changelog-entry">
+            <strong>2D v0.7.0 / 3D v0.3.0 — 2026-12</strong>
+            <ul>
+              <li data-en="Windows and universal Mac downloads now include FFmpeg.">新增 Mac 通用版，與 Windows 可攜版同樣內建 FFmpeg。</li>
+              <li data-en="Background subtraction, silhouette tracking, step-aware prediction, bidirectional review and automatic search after short gaps.">新增背景消除、旋轉輪廓追蹤、跨幀預測、雙向比對、異常檢查及短暫遮擋後重新搜尋。</li>
+              <li data-en="3D uses synchronized height to help select candidates in the other view.">3D 可用另一視角的同步高度輔助挑選追蹤位置。</li>
+            </ul>
+          </div>
           <div class="changelog-entry">
             <strong data-en="2D v0.6.0 / 3D v0.2.0 — 2026-06">2D v0.6.0 / 3D v0.2.0 — 2026-06</strong>
             <ul>
