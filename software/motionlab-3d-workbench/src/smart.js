@@ -81,7 +81,19 @@
         const ctx=await read(frame,reverse?'reverse':'forward');
         const center=fg.predict(a,b,frame);
         const height=guide?.(frame);
-        const y=Number.isFinite(height)?height+bias:null;
+        let y=Number.isFinite(height)?height+bias:null;
+        // Independent camera perspective changes the height difference along
+        // a trajectory. Estimate its local trend only from already measured
+        // positions. Never use the candidate under test to predict itself.
+        if (y!==null) {
+          const hb=guide(b.frame), ha=guide(a.frame);
+          if (Number.isFinite(hb)) {
+            const offset=b.y-hb;
+            const trend=Number.isFinite(ha)
+              ? (offset-(a.y-ha))*(frame-b.frame)/(b.frame-a.frame) : 0;
+            y=height+offset+Math.max(-size*.45,Math.min(size*.45,trend*.65));
+          }
+        }
         if(y!==null) guided.add(frame);
         let result=fg.measure(ctx,bg,center,mode,size,1,y);
         let recovered=misses>0;

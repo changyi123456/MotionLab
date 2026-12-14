@@ -54,3 +54,11 @@ test('aborting never changes supplied points',async()=>{
   await assert.rejects(run({...data,signal:controller.signal,progress:()=>controller.abort()}),{name:'AbortError'});
   assert.deepEqual(data.points,[pt(0),pt(1)]);
 });
+
+test('gradual parallax does not produce permanent height warnings',async()=>{
+  const r=await run({...options(),guide:f=>48+3*f});
+  assert.equal(r.guided,15);
+  assert(r.rows.every(p=>Number.isFinite(p.x) && !p.flags.includes('height')));
+  const discontinuity=await run({...options(),guide:f=>f===9?80:48});
+  assert(discontinuity.rows.find(p=>p.frame===9).flags.includes('height'));
+});

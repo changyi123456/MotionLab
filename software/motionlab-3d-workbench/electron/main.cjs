@@ -9,7 +9,7 @@ const nativeVideoExts = new Set([".mp4", ".m4v", ".mov", ".webm", ".ogg", ".ogv"
 const transcodeVideoExts = new Set([".avi", ".wmv", ".mkv", ".mpg", ".mpeg", ".ts", ".mts", ".m2ts", ".flv"]);
 const supportedVideoExts = new Set([...nativeVideoExts, ...transcodeVideoExts]);
 const fallbackAnalysisFps = 30;
-const APP_VERSION = "0.3.0";
+const APP_VERSION = "0.3.1";
 
 let mainWindow = null;
 const activeJobs = new Map();

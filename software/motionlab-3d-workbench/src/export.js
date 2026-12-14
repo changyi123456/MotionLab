@@ -145,7 +145,7 @@ if __name__ == "__main__":
     const compact = (track) => track.map(p => ({ frame: p.frame, px: p.px, py: p.py }));
     return JSON.stringify({
       app: 'motionlab-3d-workbench',
-      version: '0.3.0',
+      version: '0.3.1',
       saved_at: new Date().toISOString(),
       videoA: { name: viewA.name || '', path: viewA.path || '', fps: viewA.fps, frameCount: viewA.frameCount },
       videoB: { name: viewB.name || '', path: viewB.path || '', fps: viewB.fps, frameCount: viewB.frameCount },

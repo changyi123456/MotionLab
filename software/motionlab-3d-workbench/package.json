@@ -1,6 +1,6 @@
 {
   "name": "motionlab-3d-workbench",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Dual-view 3D motion analysis: track XZ and YZ videos, fuse via Z self-calibration, plot XYZ trajectory.",
   "author": "MotionLab",
   "license": "MIT",
