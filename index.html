@@ -381,8 +381,8 @@
               </ul>
             </div>
             <div class="dl-platforms">
-              <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.Workbench.0.7.0.exe" aria-label="MotionLab 2D Windows x64 .exe"><span>Windows</span><small>.exe</small></a>
-              <a class="button dl-btn dl-mac" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.Workbench.0.7.0.mac-universal.zip" aria-label="MotionLab 2D macOS Universal .zip"><span>Mac</span><small>.zip</small></a>
+              <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.1/MotionLab.Workbench.0.7.0.exe" aria-label="MotionLab 2D Windows x64 .exe"><span>Windows</span><small>.exe</small></a>
+              <a class="button dl-btn dl-mac" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.1/MotionLab.Workbench.0.7.0.mac-universal.zip" aria-label="MotionLab 2D macOS Universal .zip"><span>Mac</span><small>.zip</small></a>
             </div>
           </div>
 
@@ -391,7 +391,7 @@
               <div>
                 <span class="dl-badge dl-badge-3d">3D</span>
                 <strong>MotionLab 3D Workbench</strong>
-                <em class="version-tag">v0.3.0</em>
+                <em class="version-tag">v0.3.1</em>
               </div>
               <ul class="dl-features">
                 <li>雙視角高度輔助追蹤 · XZ / YZ 融合</li>
@@ -401,8 +401,8 @@
               </ul>
             </div>
             <div class="dl-platforms">
-              <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.3D.Workbench.0.3.0.exe" aria-label="MotionLab 3D Windows x64 .exe"><span>Windows</span><small>.exe</small></a>
-              <a class="button dl-btn dl-mac" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/MotionLab.3D.Workbench.0.3.0.mac-universal.zip" aria-label="MotionLab 3D macOS Universal .zip"><span>Mac</span><small>.zip</small></a>
+              <a class="button primary dl-btn" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.1/MotionLab.3D.Workbench.0.3.1.exe" aria-label="MotionLab 3D Windows x64 .exe"><span>Windows</span><small>.exe</small></a>
+              <a class="button dl-btn dl-mac" href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.1/MotionLab.3D.Workbench.0.3.1.mac-universal.zip" aria-label="MotionLab 3D macOS Universal .zip"><span>Mac</span><small>.zip</small></a>
             </div>
           </div>
         </div>
@@ -416,7 +416,7 @@
           </ol>
           <div class="install-links">
             <a href="https://support.apple.com/zh-tw/102445" data-en="Apple’s guide to safely opening apps">Apple 官方安全開啟說明</a>
-            <a href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.0/SHA256SUMS.txt" data-en="SHA-256 checksums">SHA-256 檔案校驗碼</a>
+            <a href="https://github.com/changyi123456/MotionLab/releases/download/v0.7.1/SHA256SUMS.txt" data-en="SHA-256 checksums">SHA-256 檔案校驗碼</a>
           </div>
           <details><summary data-en="How do I check the downloaded ZIP?">怎麼核對 Mac 下載檔？</summary>
             <p data-en="In Terminal, type shasum -a 256 followed by a space. Drag the ZIP into Terminal and press Return. Compare all 64 characters with the matching file in the checksum list.">打開「終端機」，輸入 shasum -a 256 並空一格，將 ZIP 拖進視窗後按 Return，核對結果是否與清單中同名檔案的 64 個字元完全相符。</p>
@@ -444,11 +444,11 @@
         <div class="changelog" id="changelog">
           <h3 data-en="Release Notes">版本更新紀錄</h3>
           <div class="changelog-entry">
-            <strong>2D v0.7.0 / 3D v0.3.0 — 2026-12</strong>
+            <strong>2D v0.7.0 / 3D v0.3.1 — 2026-12</strong>
             <ul>
               <li data-en="Windows and universal Mac downloads now include FFmpeg.">新增 Mac 通用版，與 Windows 可攜版同樣內建 FFmpeg。</li>
               <li data-en="Background subtraction, silhouette tracking, step-aware prediction, bidirectional review and automatic search after short gaps.">新增背景消除、旋轉輪廓追蹤、跨幀預測、雙向比對、異常檢查及短暫遮擋後重新搜尋。</li>
-              <li data-en="3D uses synchronized height to help select candidates in the other view.">3D 可用另一視角的同步高度輔助挑選追蹤位置。</li>
+              <li data-en="3D uses synchronized height and adjusts for changing perspective when comparing views.">3D 可參考另一視角的同步高度，並依相鄰量測點調整視差造成的高度偏移。</li>
             </ul>
           </div>
           <div class="changelog-entry">
