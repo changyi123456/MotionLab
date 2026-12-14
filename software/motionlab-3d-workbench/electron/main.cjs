@@ -9,7 +9,7 @@ const nativeVideoExts = new Set([".mp4", ".m4v", ".mov", ".webm", ".ogg", ".ogv"
 const transcodeVideoExts = new Set([".avi", ".wmv", ".mkv", ".mpg", ".mpeg", ".ts", ".mts", ".m2ts", ".flv"]);
 const supportedVideoExts = new Set([...nativeVideoExts, ...transcodeVideoExts]);
 const fallbackAnalysisFps = 30;
-const APP_VERSION = "0.1.0";
+const APP_VERSION = "0.3.0";
 
 let mainWindow = null;
 const activeJobs = new Map();
@@ -63,26 +63,38 @@ function savePrefs(patch) {
   return next;
 }
 
+const ffmpegName = process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg";
+
 function candidateFfmpegPaths() {
   const root = appRoot();
   const exeDir = path.dirname(process.execPath);
   return [
     process.env.FFMPEG_PATH,
-    path.join(root, "ffmpeg.exe"),
-    path.join(root, "ffmpeg", "bin", "ffmpeg.exe"),
-    path.join(exeDir, "ffmpeg.exe"),
-    path.join(exeDir, "ffmpeg", "bin", "ffmpeg.exe"),
+    path.join(root, "ffmpeg", "bin", ffmpegName),
+    path.join(root, ffmpegName),
+    path.join(exeDir, ffmpegName),
+    path.join(exeDir, "ffmpeg", "bin", ffmpegName),
   ].filter(Boolean);
+}
+
+function executableFile(candidate) {
+  try {
+    if (!fs.statSync(candidate).isFile()) return false;
+    fs.accessSync(candidate, fs.constants.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function findFfmpeg() {
   for (const candidate of candidateFfmpegPaths()) {
-    if (fs.existsSync(candidate)) return candidate;
+    if (executableFile(candidate)) return candidate;
   }
   const pathDirs = String(process.env.PATH || "").split(path.delimiter);
   for (const dir of pathDirs) {
-    const candidate = path.join(dir, "ffmpeg.exe");
-    if (fs.existsSync(candidate)) return candidate;
+    const candidate = path.join(dir, ffmpegName);
+    if (executableFile(candidate)) return candidate;
   }
   return null;
 }
@@ -180,7 +192,7 @@ async function processVideoPath(slot, filePath) {
   }
   const ffmpeg = findFfmpeg();
   if (!ffmpeg) {
-    return { ok: false, name: path.basename(filePath), message: "FFmpeg not found. Place ffmpeg.exe near the app or in PATH." };
+    return { ok: false, name: path.basename(filePath), message: "FFmpeg not found. Reinstall the app or set FFMPEG_PATH." };
   }
   const outputDir = frameSequenceDir(filePath, slot);
   emitProgress(slot, 0, "probe");
@@ -411,7 +423,7 @@ function buildMenu() {
         { label: "Save Project", accelerator: "CmdOrCtrl+S", click: () => send("menu:save") },
         { label: "Export Bundle…", accelerator: "CmdOrCtrl+E", click: () => send("menu:export") },
         { type: "separator" },
-        { role: "quit" },
+        process.platform === "darwin" ? { role: "close" } : { role: "quit" },
       ],
     },
     {
@@ -419,6 +431,7 @@ function buildMenu() {
       submenu: [
         { label: "Undo", accelerator: "CmdOrCtrl+Z", click: () => send("menu:undo") },
         { label: "Redo", accelerator: "CmdOrCtrl+Y", click: () => send("menu:redo") },
+        ...(process.platform === "darwin" ? [{ role: "cut" }, { role: "copy" }, { role: "paste" }, { role: "selectAll" }] : []),
       ],
     },
     {
@@ -463,6 +476,10 @@ function buildMenu() {
       ],
     },
   ];
+  if (process.platform === "darwin") {
+    template.unshift({ role: "appMenu" });
+    template.push({ role: "windowMenu" });
+  }
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
 

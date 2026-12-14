@@ -5,7 +5,7 @@ MotionLab 是為高中物理實驗、探究與實作設計的 2D / 3D 影片追�
 
 - [技術與操作指南](https://motionlab-tracker-guide.netlify.app/)
 - [MotionLab 3D Workbench 原始碼](software/motionlab-3d-workbench/)
-- [Windows 可攜版下載](https://github.com/changyi123456/MotionLab/releases)
+- [Windows 與 macOS 通用版下載](https://github.com/changyi123456/MotionLab/releases)
 
 ## 本地預覽網站
 

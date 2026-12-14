@@ -26,7 +26,9 @@ function onDemoProgress(handler) {
 
 function onMenu(channel, handler) {
   if (!menuChannels.includes(channel)) return () => {};
-  const wrapped = (_event, ...args) => handler(...args);
+  const wrapped = (_event, ...args) => {
+    if (!document.querySelector("dialog.ml-smart[open]")) handler(...args);
+  };
   ipcRenderer.on(channel, wrapped);
   return () => ipcRenderer.removeListener(channel, wrapped);
 }

@@ -9,3 +9,4 @@
 
 # Third-party FFmpeg binary is distributed in GitHub Releases, not in Git.
 **/ffmpeg/bin/ffmpeg.exe
+**/ffmpeg/bin/ffmpeg

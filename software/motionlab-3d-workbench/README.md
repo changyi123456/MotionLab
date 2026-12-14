@@ -7,6 +7,18 @@
 
 ---
 
+## macOS 12 或更新版本
+
+從官方發行頁下載 Mac 通用版 ZIP，解壓後將 App 移入「應用程式」。適用於 Apple 晶片與 Intel Mac。此版採本機簽署，未經 Apple 公證。首次開啟前請核對官方 SHA-256 與來源，並參考 [Apple 說明](https://support.apple.com/zh-tw/102445)。
+
+自行建置請將通用版 FFmpeg 放在 `ffmpeg/bin/ffmpeg`，授權檔放在 `ffmpeg/mac-licenses/`，再於 Mac 執行 `npm ci` 和 `npm run dist:mac`。
+
+## 智慧追蹤 v0.3.0
+
+請用固定鏡頭拍攝，讓物體明顯移動。在「智慧追蹤」選擇紅色標記、亮色旋轉物體或一般前景輪廓。設定起訖幀與約略直徑，點選兩個不同影格上的物體中心，按「預覽追蹤」。可選正向、反向或雙向，既有標記會保留。使用「下一個異常」逐幀修正或確認。追丟時會擴大搜尋，無法辨識的位置會留白。按「套用」後可整批復原。所有影像運算都在電腦上執行，不需要 API 金鑰。
+
+先在兩個視角設定原點、比例尺、幀率、同步幀。任一側先完成追蹤後，在另一側勾選參考相機高度。系統依同步時間比對高度，僅協助判別候選輪廓，無法取代該視角的量測。套用後請重新執行 3D 融合。
+
 ## 快速開始
 
 ```text
@@ -15,7 +27,7 @@ npm start
 ```
 
 原始碼 repository 不直接放入 101 MB 的第三方 `ffmpeg.exe`。請將 Windows
-FFmpeg 放到 `ffmpeg/bin/ffmpeg.exe`，或加入系統 `PATH`；完整可攜版已包含
+Windows 的 FFmpeg 放到 `ffmpeg/bin/ffmpeg.exe`，或加入系統 `PATH`；完整可攜版已包含
 FFmpeg，可由 [GitHub Releases](https://github.com/changyi123456/MotionLab/releases) 下載。
 
 FFmpeg 為 LGPL/GPL 授權,授權條款見 `FFMPEG-NOTICE.md` 與 `LICENSE-NOTICE.md`。
@@ -117,3 +129,7 @@ motionlab-3d-desktop/
 
 MotionLab 原始碼以 repository 根目錄的 [MIT License](../../LICENSE) 授權。
 FFmpeg 及其編解碼器仍依 FFmpeg 建置本身的 LGPL/GPL 條款授權。
+
+### 離線追蹤測試
+
+執行 `node --test tests/smart.test.cjs` 即可用合成影格測試跨幀預測、正反追蹤、遮擋、雙視角高度及取消操作。測試不需要影片或 API 金鑰。

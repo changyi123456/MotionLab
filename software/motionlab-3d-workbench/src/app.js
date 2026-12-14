@@ -16,6 +16,7 @@
   // ---------- i18n ----------
   const I18N = {
     zh: {
+      smartA: '智慧追蹤 A', smartB: '智慧追蹤 B',
       loadCamA: '載入相機 A (XZ 視角)', loadCamB: '載入相機 B (YZ 視角)',
       runFusion: '執行 3D 融合', show3D: '顯示 3D 軌跡',
       genDemo: '產生示範影片', export: '匯出', saveProj: '儲存專案', openProj: '開啟專案',
@@ -59,6 +60,7 @@
       docTitle: '文件',
     },
     en: {
+      smartA: 'Smart tracking A', smartB: 'Smart tracking B',
       loadCamA: 'Load Camera A (XZ view)', loadCamB: 'Load Camera B (YZ view)',
       runFusion: 'Run 3D fusion', show3D: 'Show 3D plot',
       genDemo: 'Generate demo video', export: 'Export', saveProj: 'Save project', openProj: 'Open project',
@@ -443,6 +445,7 @@
     view.mode = snap.mode || 'track';
   }
   function restoreFromSnapshot(s) {
+    invalidateFusion();
     restoreView(viewA, s.A);
     restoreView(viewB, s.B);
     document.getElementById('fpsA').value = viewA.fps.toFixed(2);
@@ -985,8 +988,8 @@
     const prev = sorted[sorted.length - 2];
     const dt = Math.max(1, last.frame - prev.frame);
     return {
-      x: last.px + (last.px - prev.px) / dt,
-      y: last.py + (last.py - prev.py) / dt,
+      x: last.px + (last.px - prev.px) * (nextFrame - last.frame) / dt,
+      y: last.py + (last.py - prev.py) * (nextFrame - last.frame) / dt,
     };
   }
 
@@ -1056,8 +1059,9 @@
           if (s > best.score) { best = { x, y, score: s }; }
         }
       }
-      for (let y = best.y - 2; y <= best.y + 2; y++) {
-        for (let x = best.x - 2; x <= best.x + 2; x++) {
+      const coarse = { ...best };
+      for (let y = coarse.y - 2; y <= coarse.y + 2; y++) {
+        for (let x = coarse.x - 2; x <= coarse.x + 2; x++) {
           const s = scoreAt(x, y);
           if (s > best.score) { best = { x, y, score: s }; }
         }
@@ -1702,6 +1706,8 @@
   // ---------- Menu hooks ----------
   if (desktop && desktop.onMenu) {
     desktop.onMenu('menu:open-video', (slot) => loadVideo(slot));
+    desktop.onMenu('menu:undo', undo);
+    desktop.onMenu('menu:redo', redo);
     desktop.onMenu('menu:run-fusion', runFusion);
     desktop.onMenu('menu:show-3d', () => document.querySelector('.tab[data-tab="plot3d"]').click());
     desktop.onMenu('menu:export', exportBundle);
@@ -1865,6 +1871,7 @@
   }
 
   window.addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog.ml-smart[open]')) return;
     // Esc closes any open modal
     if (e.key === 'Escape') {
       ['docModal', 'scaleModal', 'demoModal', 'helpModal'].forEach(id => {
@@ -1952,6 +1959,49 @@
       return;
     }
   });
+
+  function invalidateFusion() {
+    if (!lastFusion) return;
+    lastFusion = null;
+    plot3d.setData([]);
+    populateDataTable([]);
+    for (const id of ['SyncDiff', 'Alpha', 'Beta', 'Scale', 'Offset', 'Resid', 'Common']) {
+      document.getElementById('kpi' + id).textContent = '—';
+    }
+    document.getElementById('fusionQuality').textContent = t('fusionInit');
+    document.getElementById('statusFusion').textContent = t('statusFusionIdle');
+  }
+
+  function smartTrack3D(view, peer) {
+    const en = currentLang === 'en';
+    if (view.frames.length < 3) return toast(en ? 'Load a clip of at least three frames.' : '請先載入至少三幀的影片。', 'warn');
+    if (view.autoRunning || peer.autoRunning) return toast(en ? 'Stop Auto Track first.' : '請先停止自動追蹤。', 'warn');
+    for (const v of [view, peer]) if (v.playing) togglePlay(v);
+    const urls = view.frames;
+    const points = view.track.map(p => ({ frame: p.frame, x: p.px, y: p.py }));
+    MotionLabSmartPanel.open({
+      en, name: (en ? 'Camera ' : '相機 ') + view.slot, peer: peer.slot,
+      first: 0, last: urls.length - 1, current: view.currentFrame, step: 1, urls, points,
+      guide: MotionLabSmart.cameraGuide(view, peer),
+      commit(samples) {
+        if (view.frames !== urls) return toast(en ? 'Source changed.' : '來源已變更。', 'warn');
+        recordHistory();
+        const existing = new Set(view.track.map(p => p.frame));
+        for (const p of samples) {
+          if (!existing.has(p.frame)) view.track.push({ frame: p.frame, px: p.x, py: p.y });
+        }
+        view.track.sort((a, b) => a.frame - b.frame);
+        invalidateFusion();
+        drawOverlay(view);
+        updateFrameLabel(view);
+        const msg = en ? `Added ${samples.length} points. Run fusion again.` : `新增 ${samples.length} 點，請重新執行 3D 融合。`;
+        log(view.slot + ' · ' + msg);
+        toast(msg, 'good');
+      },
+    });
+  }
+  document.getElementById('smartA').onclick = () => smartTrack3D(viewA, viewB);
+  document.getElementById('smartB').onclick = () => smartTrack3D(viewB, viewA);
 
   log('MotionLab 3D Workbench 已啟動');
 })();

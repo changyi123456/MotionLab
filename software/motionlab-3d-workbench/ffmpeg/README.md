@@ -12,3 +12,8 @@ For local development on Windows, either:
 The packaged MotionLab executable available from GitHub Releases already
 contains the required FFmpeg runtime. License information for the bundled
 build is retained in `ffmpeg/licenses/` and `FFMPEG-NOTICE.md`.
+
+For macOS, provide a universal arm64 / x86_64 FFmpeg executable at
+`ffmpeg/bin/ffmpeg` and include its licenses in `ffmpeg/mac-licenses/`.
+Run `npm ci` and `npm run dist:mac` on a Mac. Use `lipo -archs ffmpeg/bin/ffmpeg`
+to verify both slices before packaging. See FFMPEG-NOTICE.md for the build sources.

@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <title>MotionLab 3D Workbench</title>
   <link rel="stylesheet" href="styles.css">
-</head>
+  <link rel="stylesheet" href="src/smart.css">
+  </head>
 <body data-theme="light">
   <header class="topbar">
     <div class="brand">MotionLab 3D Workbench</div>
@@ -44,6 +45,8 @@
     <button class="cam-tab" data-layout="A" data-i18n="layoutCamA">相機 A</button>
     <button class="cam-tab" data-layout="B" data-i18n="layoutCamB">相機 B</button>
     <span class="cam-tabs-hint" data-i18n="layoutHint">(Tab 鍵快速切換)</span>
+    <button class="ml-launch" id="smartA" data-i18n="smartA">智慧追蹤 A</button>
+    <button class="ml-launch" id="smartB" data-i18n="smartB">智慧追蹤 B</button>
   </div>
 
   <main class="workspace" id="workspace">
@@ -262,7 +265,7 @@
     <span class="sep"></span>
     <span id="statusFusion">融合: 未執行</span>
     <span class="sep"></span>
-    <span id="statusVersion">v0.1.0</span>
+    <span id="statusVersion">v0.3.0</span>
   </footer>
 
   <div class="modal" id="docModal" hidden>
@@ -326,6 +329,9 @@
   <script src="src/export.js"></script>
   <script src="src/demo.js"></script>
   <script src="src/centroid.js"></script>
-  <script src="src/app.js"></script>
+  <script src="src/foreground.js"></script>
+    <script src="src/smart.js"></script>
+    <script src="src/smart-panel.js"></script>
+    <script src="src/app.js"></script>
 </body>
 </html>

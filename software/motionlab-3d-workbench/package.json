@@ -1,6 +1,6 @@
 {
   "name": "motionlab-3d-workbench",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Dual-view 3D motion analysis: track XZ and YZ videos, fuse via Z self-calibration, plot XYZ trajectory.",
   "author": "MotionLab",
   "license": "MIT",
@@ -10,7 +10,8 @@
   "scripts": {
     "start": "electron .",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder --win portable"
+    "dist": "electron-builder --win portable",
+    "dist:mac": "electron-builder --mac zip --universal"
   },
   "build": {
     "appId": "tw.motionlab.workbench3d",
@@ -20,15 +21,23 @@
       "styles.css",
       "src/**/*",
       "electron/**/*",
-      "docs/**/*",
+      "docs/Z_AXIS_FUSION.md",
+      "docs/PYTHON_SCRIPT_USAGE.md",
       "assets/**/*",
       "README.md",
       "FFMPEG-NOTICE.md",
       "LICENSE-NOTICE.md"
     ],
-    "extraResources": [
-      { "from": "ffmpeg", "to": "ffmpeg", "filter": ["**/*"] }
-    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "assets/app-mac.png",
+      "minimumSystemVersion": "12.0",
+      "x64ArchFiles": "**/ffmpeg/bin/ffmpeg",
+      "target": ["zip"],
+      "extraResources": [
+        { "from": "ffmpeg", "to": "ffmpeg", "filter": ["bin/ffmpeg", "mac-licenses/**/*"] }
+      ]
+    },
     "fileAssociations": [
       {
         "ext": "motionlab3d",
@@ -37,6 +46,9 @@
       }
     ],
     "win": {
+      "extraResources": [
+        { "from": "ffmpeg", "to": "ffmpeg", "filter": ["bin/ffmpeg.exe", "licenses/**/*"] }
+      ],
       "icon": "assets/aiphysics-teacher-logo.png",
       "signAndEditExecutable": false,
       "target": ["portable"]
